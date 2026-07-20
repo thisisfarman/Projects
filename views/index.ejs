@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Extreme Stealth Notes</title>
+    <style>
+        /* CSS Variables for easy customization */
+        :root {
+            --bg-color: #050505;
+            --card-bg: #111111;
+            --accent-color: #00f2ff; /* Neon Cyan */
+            --text-main: #ffffff;
+            --text-dim: #888888;
+            --input-bg: #1a1a1a;
+            --glow: 0 0 15px rgba(0, 242, 255, 0.4);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Animated Background Gradient */
+        body::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(20,20,20,1) 0%, rgba(5,5,5,1) 70%);
+            z-index: -1;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            letter-spacing: -1px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            background: linear-gradient(to right, #fff, #555);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: fadeIn 1.5s ease-out;
+        }
+
+        .container {
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid #222;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            width: 100%;
+            max-width: 400px;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+            position: relative;
+        }
+
+        .container:hover {
+            border-color: var(--accent-color);
+            transform: translateY(-5px);
+            box-shadow: var(--glow);
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        input[type="text"] {
+            background: var(--input-bg);
+            border: 1px solid #333;
+            padding: 15px;
+            border-radius: 8px;
+            color: white;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        input[type="text"]:focus {
+            border-color: var(--accent-color);
+            background: #222;
+            box-shadow: 0 0 10px rgba(0, 242, 255, 0.1);
+        }
+
+        input[type="submit"] {
+            background: var(--accent-color);
+            color: black;
+            border: none;
+            padding: 15px;
+            border-radius: 8px;
+            font-weight: bold;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+
+        input[type="submit"]:hover {
+            letter-spacing: 2px;
+            background: #fff;
+            box-shadow: 0 0 20px #fff;
+        }
+
+        hr {
+            width: 100%;
+            border: 0;
+            height: 1px;
+            background: linear-gradient(to right, transparent, #333, transparent);
+            margin: 30px 0;
+        }
+
+        .nav-link {
+            color: var(--text-dim);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+            border-bottom: 1px solid transparent;
+        }
+
+        .nav-link:hover {
+            color: var(--accent-color);
+            border-bottom: 1px solid var(--accent-color);
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Create Note</h1>
+
+    <div class="container">
+        <form action="/create" method="post">
+            <input placeholder="Title" name="title" type="text" required>
+            <input placeholder="What's on your mind?" name="content" type="text" required>
+            <input type="submit" value="Secure Save">
+        </form>
+    </div>
+    <a href="/logout">logout</a>
+
+    <hr>
+
+    <a href="/read" class="nav-link">View Archive →</a>
+
+</body>
+</html>
